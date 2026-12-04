@@ -11,11 +11,24 @@ You do **not** need to fork or clone this repository. Simply browse the files, c
 Follow these steps to get your team started:
 
 1. **Create a GitHub repository.** One team member should create a repository for your project. This will serve as your team's workspace and final submission.
-2. **Copy the templates.** Use the templates below as a starting point. Replace the instructions and placeholders with your own project information.
-3. **Define your purpose.** Identify a silly or everyday problem, who experiences it, and why your team wants to solve it.
-4. **Write your specifications.** Define what your application should do through clear, testable acceptance criteria.
-5. **Build and test.** Use your AI coding agent to help develop your project. Review generated code and verify that it works.
-6. **Prepare your submission.** Complete your README, check your deliverables, and submit your repository and presentation before the deadline.
+2. **[`AI-SETUP.md`](AI-SETUP.md)**. Follow the instructions in [`AI-SETUP.md`](AI-SETUP.md) for the recommended AI coding agent setup.
+3. **Copy the templates.** Use the templates below as a starting point. Replace the instructions and placeholders with your own project information.
+4. **Define your purpose.** Identify a silly or everyday problem, who experiences it, and why your team wants to solve it.
+5. **Write your specifications.** Define what your application should do through clear, testable acceptance criteria.
+6. **Build and test.** Use your AI coding agent to help develop your project. Review generated code and verify that it works.
+7. **Prepare your submission.** Complete your README, check your deliverables, and submit your repository and presentation before the deadline.
+
+## Prerequisites
+
+Before participating in the Mini Hackathon, make sure you have access to the following:
+
+| Requirement | Description |
+|---|---|
+| **GitHub Account** | Required for creating and managing your team's project repository. |
+| **Code Editor / IDE** | A development environment such as [Visual Studio Code](https://code.visualstudio.com/) or another editor of your choice. |
+| **[Git](https://git-scm.com/)** | Used for version control, tracking changes, and collaborating with your teammates. |
+| **Device** | A laptop or other computer capable of running your chosen development tools and AI coding agent during the Hackathon. |
+| **Internet Connection** | Required for accessing GitHub, AI coding services, and installing project dependencies. |
 
 ## Starter Kit Directory
 
@@ -25,6 +38,7 @@ Follow these steps to get your team started:
 | [`SPEC.md`](templates/SPEC.md) | Describe your project's expected behavior using 3–5 testable acceptance criteria in Given / When / Then format. |
 | [`README.md`](templates/README.md) | Document your project, including its overview, features, setup instructions, usage, and team contributions. |
 | [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md) | Review the required deliverables and make sure your team is ready to submit. |
+| [`AGENT-SETUP.md`](AGENT-SETUP.md) | AI and Software Setup Instructions. |
 
 ## The Hackathon Workflow
 
@@ -88,6 +102,5 @@ explain how its prototype works.
 
 ---
 
-**Built and maintained by the Computer Science Society.**
-
-*Code, Create, and Connect.*
+>**Built and maintained by the Computer Science Society.**
+>*Code, Create, and Connect.*

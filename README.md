@@ -1,106 +1,84 @@
-# Mini Hackathon Starter Kit
+# Mini Hackathon Starter Pack
 
-Welcome to the **Purpose-Driven Development: Building Real-World Applications with AI Coding Agents – Mini Hackathon!**
+Everything a team needs to go from zero to submitted: planning templates,
+agent conventions, a runnable app skeleton, and a test suite that already
+passes. Fork it (or copy it) and start at [`PURPOSE.md`](PURPOSE.md).
 
-This repository contains the documentation templates and resources you need to organize your team's ideas, define your project, and prepare your submission.
+> **Teams:** this README is the *pack guide*. Before you submit, replace it
+> with your project's README using [`templates/PROJECT-README.md`](templates/PROJECT-README.md)
+> — judges read the root `README.md` as your project documentation.
 
-You do **not** need to fork or clone this repository. Simply browse the files, copy the templates you need, and add them to your own project repository.
+## What's inside
 
-## Getting Started
-
-Follow these steps to get your team started:
-
-1. **Create a GitHub repository.** One team member should create a repository for your project. This will serve as your team's workspace and final submission.
-2. **[`AI-SETUP.md`](AI-SETUP.md)**. Follow the instructions in [`AI-SETUP.md`](AI-SETUP.md) for the recommended AI coding agent setup.
-3. **Copy the templates.** Use the templates below as a starting point. Replace the instructions and placeholders with your own project information.
-4. **Define your purpose.** Identify a silly or everyday problem, who experiences it, and why your team wants to solve it.
-5. **Write your specifications.** Define what your application should do through clear, testable acceptance criteria.
-6. **Build and test.** Use your AI coding agent to help develop your project. Review generated code and verify that it works.
-7. **Prepare your submission.** Complete your README, check your deliverables, and submit your repository and presentation before the deadline.
+| Path | Purpose |
+|---|---|
+| [`PURPOSE.md`](PURPOSE.md) | **Deliverable.** The silly problem, intended user, why — under 150 words. |
+| [`SPEC.md`](SPEC.md) | **Deliverable.** 3–5 testable acceptance criteria (Given/When/Then) + out-of-scope. |
+| [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md) | Everything required before the deadline. |
+| [`templates/PROJECT-README.md`](templates/PROJECT-README.md) | Project README template — copy over `README.md` at submission. |
+| [`app/`](app/) | Starter Flask app: `main.py` (I/O) + `logic.py` (pure, testable). Replace with your app. |
+| [`tests/`](tests/) | pytest suite proving the skeleton works — extend it per acceptance criterion. |
+| [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) | Conventions for whatever AI agent your team uses. |
+| [`.kiro/`](.kiro/) | Kiro context: steering files auto-loaded + `hackathon-builder` skill. Works with `kiro-cli` from the repo root. |
+| [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | The six hackathon stages in detail. |
+| [`docs/PROMPTING.md`](docs/PROMPTING.md) | How to prompt your agent so it builds what you specified. |
+| [`docs/PRESENTATION.md`](docs/PRESENTATION.md) | The 5-slide pitch plan and demo tips. |
+| [`check_setup.py`](check_setup.py) | Verifies Python, deps, port — run before you start. |
 
 ## Prerequisites
 
-Before participating in the Mini Hackathon, make sure you have access to the following:
-
 | Requirement | Description |
 |---|---|
-| **GitHub Account** | Required for creating and managing your team's project repository. |
-| **Code Editor / IDE** | A development environment such as [Visual Studio Code](https://code.visualstudio.com/) or another editor of your choice. |
-| **[Git](https://git-scm.com/)** | Used for version control, tracking changes, and collaborating with your teammates. |
-| **Device** | A laptop or other computer capable of running your chosen development tools and AI coding agent during the Hackathon. |
-| **Internet Connection** | Required for accessing GitHub, AI coding services, and installing project dependencies. |
+| **GitHub Account** | Required for your team's project repository. |
+| **Git** | Version control and collaboration. |
+| **Python 3.10+** | With `venv` support. |
+| **AI Coding Agent** | Kiro, Claude, Codex, Cursor, Copilot, or similar — see [`.kiro/`](.kiro/) if you use Kiro. |
+| **Device** | A laptop capable of running your dev tools during the hackathon. |
 
-## Starter Kit Directory
+## Quickstart
 
-| File | Description |
-|---|---|
-| [`PURPOSE.md`](templates/PURPOSE.md) | Define the problem, intended user, and reason behind your project. Keep your purpose statement under 150 words. |
-| [`SPEC.md`](templates/SPEC.md) | Describe your project's expected behavior using 3–5 testable acceptance criteria in Given / When / Then format. |
-| [`README.md`](templates/README.md) | Document your project, including its overview, features, setup instructions, usage, and team contributions. |
-| [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md) | Review the required deliverables and make sure your team is ready to submit. |
-| [`AGENT-SETUP.md`](AGENT-SETUP.md) | AI and Software Setup Instructions. |
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python check_setup.py              # expect all ✓
+python -m pytest                   # starter tests pass
+python -m app.main                 # starter app → http://127.0.0.1:5000
+```
 
-## The Hackathon Workflow
+## The workflow in one breath
 
-Your team will work through six stages:
+**Purpose → Spec → Plan → Build → Review → Pitch.** Fill `PURPOSE.md` and
+`SPEC.md` first, get your agent to plan against the spec, build one acceptance
+criterion at a time with tests, then pitch in five slides. Details:
+[`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
-1. **Purpose** – Identify a problem worth solving, even if it's silly.
-2. **Spec** – Define what your project should do and how to verify it.
-3. **Plan** – Ask your AI coding agent to propose an implementation plan. Review the plan and challenge at least one suggestion.
-4. **Build** – Write tests first, implement one requirement at a time, and commit your progress.
-5. **Review** – Have your code reviewed, address important issues, and complete your project documentation.
-6. **Pitch** – Present your problem, solution, demonstration, impact, and team.
+## Ground rules that keep you out of trouble
 
-## Required Deliverables
+- **At least two automated tests must pass** — the skeleton already gives you
+  eight; map every acceptance criterion to a test in `SPEC.md`.
+- **No secrets in the repo.** `.env`, keys, and tokens are git-ignored — keep
+  them that way.
+- **Disclose AI usage** in the project README before submitting.
+- **Commit early and often**, and push before the deadline — the repository
+  must be accessible to judges.
 
-Before submitting, make sure your team has:
+## Judging at a glance (100 pts)
 
-- [ ] A completed `PURPOSE.md`
-- [ ] A completed `SPEC.md`
-- [ ] A working application or prototype
-- [ ] A completed project `README.md`
-- [ ] A presentation with a maximum of **five slides**
+| Criteria | Points |
+|---|---:|
+| Understanding of the Problem | 20 |
+| Impact and Usefulness | 20 |
+| Technical Execution | 20 |
+| Usability | 15 |
+| Privacy and Responsibility | 15 |
+| Originality and Presentation | 10 |
 
-Your team must submit its repository and presentation links before **3:45 PM, December 4, 2026**.
-
-Refer to [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md) for the complete submission requirements.
-
-
-## Judging Criteria
-
-Projects will be evaluated based on the following criteria, for a total of **100 points**.
-
-| Criteria | Points | Description |
-|---|---:|---|
-| **Understanding of the Problem** | 20 | The team states a clear purpose in `PURPOSE.md`: who the silly problem affects, why it matters to them, and what is out of scope. |
-| **Impact and Usefulness** | 20 | The solution does what its purpose says, and the team can show who would enjoy or benefit from it, even if the idea is deliberately silly. |
-| **Technical Execution** | 20 | The app works as demonstrated, the spec's criteria are backed by passing tests, and the team reviewed the agent's output instead of accepting it blindly. |
-| **Usability** | 15 | Someone new to the project could understand and use it without help. |
-| **Privacy and Responsibility** | 15 | No secrets or personal data in the repository, AI use is disclosed, and the team can explain the code the agent wrote. |
-| **Originality and Presentation** | 10 | A creative, funny idea, a clear demo, and a confident pitch within time, with every member involved. |
-| **Total** | **100** | |
-
-## Responsible AI Development
-
-AI tools and no-code builders are allowed. Teams list the main tools 
-they used, including AI tools, in their submission, and every team must be able to 
-explain how its prototype works. 
-
-- Review AI-generated code before accepting or committing changes.
-- Test the functionality instead of assuming generated code works.
-- Do not include passwords, API keys, tokens, or private personal information in your repository.
-- Be prepared to explain implementation decisions in your project.
-- Disclose the AI tools used during development.
-
-## A Few Reminders
-
-- Keep your project scope realistic. You only have four hours.
-- Focus on solving your chosen problem rather than building unnecessary features.
-- Commit your progress regularly.
-- Ask for feedback and collaborate with your teammates.
-- Have fun and don't be afraid to build something unusual!
+Full criteria and the submission form details are in the official kit README
+and [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md).
 
 ---
 
->**Built and maintained by the Computer Science Society.**
->*Code, Create, and Connect.*
+**Built and maintained by the Computer Science Society.**
+
+*Code, Create, and Connect.*

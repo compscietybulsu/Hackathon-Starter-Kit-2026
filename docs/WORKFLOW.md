@@ -45,7 +45,7 @@ One criterion at a time:
 
 1. Ask the agent to write the failing test for the criterion.
 2. Ask it to implement the smallest change that passes.
-3. Run `python -m pytest` — green before committing.
+3. Run the project's test suite — green before committing.
 4. Commit with a message naming the criterion (`AC-02: reject empty input`).
 
 When the agent produces something that flickers, drifts, or "works but feels
@@ -58,7 +58,8 @@ wrong", describe the **symptom**, not the code — see
 
 - Re-read every diff the agent wrote. You must be able to explain it.
 - Check `SPEC.md`'s verification table — every row should be Yes.
-- Run `python check_setup.py` fresh, then the full test suite.
+- Run the full test suite fresh (ideally on the demo machine), then re-check
+  the install steps in `README.md` from a clean state.
 - Scan `git log` and the repo for secrets before pushing.
 - Finish the project `README.md` (template:
   [`templates/PROJECT-README.md`](../templates/PROJECT-README.md)) and fill in

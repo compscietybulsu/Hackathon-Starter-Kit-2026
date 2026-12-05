@@ -1,9 +1,8 @@
 # AGENTS.md
 
 > **Canonical source of project conventions.** This file is the single source of
-> truth for how humans and AI agents should work in this repository. Other agent
-> guidance files (e.g. `CLAUDE.md`) mirror this document — if they disagree,
-> **AGENTS.md wins**. Update this file first, then propagate.
+> truth for how humans and AI agents should work in this repository — every
+> agent reads it. Update this file first when conventions change.
 
 ## Project Purpose
 
@@ -29,96 +28,79 @@ Work the six stages in order. Do not skip ahead to code before the spec exists.
 
 ## Tech Stack
 
-- **Language:** Python 3.10+
-- **Web layer:** Flask (WSGI-native; no eventlet/gevent needed)
-- **Testing:** `pytest` — every acceptance criterion needs a passing test
-- **Dependencies:** pinned exact versions in `requirements.txt`
+There is no prescribed stack — pick what your team knows and can demo reliably.
+Whatever you choose:
+
+- Pin dependencies to exact versions in the project's manifest
+  (`requirements.txt`, `package.json`, `pyproject.toml`, …).
+- Write automated tests for every acceptance criterion.
+- Document install + run + test commands in `README.md`.
 
 ## Directory Layout
 
 ```
 mini-hackathon/
-├── AGENTS.md              # Canonical conventions (this file)
-├── CLAUDE.md              # Mirror of AGENTS.md
-├── README.md              # Project README — replace the starter guide before submitting
+├── AGENTS.md              # Canonical conventions (read by every agent)
+├── README.md              # Project README — replace the pack guide before submitting
 ├── PURPOSE.md             # Deliverable: problem, user, why (<150 words)
 ├── SPEC.md                # Deliverable: 3–5 Given/When/Then criteria
 ├── SUBMISSION-CHECKLIST.md
-├── requirements.txt       # Pinned dependencies
-├── check_setup.py         # Environment sanity check
-├── app/                   # Your application
-│   ├── __init__.py
-│   ├── main.py            # I/O only: routes, request parsing, rendering
-│   └── logic.py           # Pure functions: all decisions, no I/O
-├── tests/                 # pytest suite — must cover every AC
+├── templates/
+│   └── PROJECT-README.md  # Project README template
+├── .agents/skills/        # Agent skills (canonical location)
 └── docs/
     ├── WORKFLOW.md        # The six stages in detail
     ├── PROMPTING.md       # How to prompt your agent effectively
     └── PRESENTATION.md    # 5-slide pitch guide
 ```
 
-Keep this layout in sync with the actual tree as the project grows.
+Add your application code and tests in whatever layout fits your stack, and
+keep this file's tree in sync as the project grows.
 
 ## Coding Style
 
-- Follow **PEP 8**. Prefer `black`/`ruff` if your team uses them.
-- **Separate I/O from logic.** `main.py` handles requests and rendering;
-  `logic.py` takes values and returns values — no Flask, no `request`, no
-  file/network access inside it. This is what makes criteria testable.
-- Type hints on public function signatures; docstrings on modules and public
-  functions.
+- Follow the conventions of the language and framework you chose.
+- **Separate I/O from logic.** Keep request handling, rendering, and other side
+  effects at the edges; put decisions in pure functions that take values and
+  return values — no framework imports or file/network access inside them.
+  This is what makes criteria testable.
+- Type hints / static types where the language supports them; docstrings on
+  modules and public functions.
 - Keep functions small and single-purpose; no hidden global state.
-- Put tunables (thresholds, limits, windows) in one `Config` dataclass, not
+- Put tunables (thresholds, limits, windows) in one config location, not
   inline magic numbers.
 
 ## Dependency Management
 
-- All runtime dependencies live in `requirements.txt`, **pinned to exact
+- All dependencies live in the project's manifest, **pinned to exact
   versions**. When you add one: pin it, verify it installs, and note why.
-- Develop inside a virtual environment:
-
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate        # Windows: .venv\Scripts\activate
-  pip install -r requirements.txt
-  python check_setup.py
-  ```
-
+- Develop inside a virtual environment or equivalent isolated environment.
 - Do **not** commit `.env` files, API keys, tokens, or personal data — ever.
   Use environment variables and document required vars in `README.md`.
 
 ## Testing
 
-- Tests live in `tests/`, named `test_*.py`.
 - **Every acceptance criterion in `SPEC.md` must map to at least one passing
-  test.** Update the verification table in `SPEC.md` as you go — judges check it.
-- Test pure logic directly; use Flask's `test_client` for routes (see
-  `tests/test_app.py`). Never depend on a real server, browser, or external API
-  in unit tests — mock those boundaries.
+  automated test.** Update the verification table in `SPEC.md` as you go —
+  judges check it.
+- Test pure logic directly; use the framework's test client / harness for the
+  I/O layer. Never depend on a real server, browser, or external API in unit
+  tests — mock those boundaries.
 - Keep the suite green before every commit.
-
-  ```bash
-  python -m pytest          # full suite
-  python -m pytest -k ac01  # focused run while building one criterion
-  ```
 
 ## Running the App
 
-```bash
-python -m app.main              # http://127.0.0.1:5000
-python -m app.main --port 5001  # if 5000 is taken
-```
-
-The starter binds to `127.0.0.1` only — keep it that way unless you have a
-reason and a plan for auth.
+Document the exact commands in `README.md` — judges and teammates will follow
+them verbatim. Whatever you bind, prefer `127.0.0.1` over `0.0.0.0` unless you
+have a reason and a plan for auth.
 
 ## Handling Secrets & Large Files
 
 - Secrets go in `.env` (git-ignored). Provide `.env.example` with placeholder
   names if your app needs config.
-- Model weights, datasets, generated media, and anything large go in git-ignored
-  paths (`models/`, `data/`, `outputs/`). Reference them by configurable path,
-  never commit them.
+- Model weights, datasets, generated media, and anything large go in
+  git-ignored paths (`models/`, `data/`, `outputs/`). Reference them by
+  configurable path, never commit them.
 
 ## Working Agreements for Agents
 
@@ -134,3 +116,9 @@ reason and a plan for auth.
   requirements.
 - Keep `README.md`, `SPEC.md`, and this file consistent when conventions change.
 - Disclose AI-tool usage in `README.md` → AI Usage Disclosure before submitting.
+
+## Agent Skills
+
+If your agent supports the Agent Skills format, `hackathon-builder` is
+available at `.agents/skills/hackathon-builder/SKILL.md`. It walks a team from
+spec to tested prototype one criterion at a time.

@@ -42,7 +42,7 @@
 
 Submit your team's project through the official submission form.
 
-**Submission Form:** [INSERT GOOGLE FORM LINK]
+**Submission Form:** https://docs.google.com/forms/d/e/1FAIpQLSd05jaNsMxawcMbsmfKw0_HLPCG7zOo-h0a_1E5uOOItQrCdw/viewform 
 
 ### Required Submission Information
 

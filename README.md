@@ -1,4 +1,4 @@
-# Mini Hackathon Starter Pack
+# Hackathon Starter Pack
 
 Everything a team needs to go from zero to submitted: planning templates,
 agent conventions, a runnable app skeleton, and a test suite that already

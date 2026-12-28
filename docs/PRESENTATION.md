@@ -23,7 +23,7 @@ That leaves ~20 seconds of breathing room. Rehearse with a timer — going over
   resolutions, fonts, and Wi-Fi. Prefer localhost over hosted deploys.
 - **Have a fallback.** A screen recording of the demo covers webcam failures,
   dead Wi-Fi, and "it worked yesterday" moments.
-- **Show the tests.** `python -m pytest` output on screen is cheap credibility
+- **Show the tests.** A passing test-suite run on screen is cheap credibility
   for the Technical Execution criterion.
 - **Bind to 127.0.0.1, not 0.0.0.0.** No auth on a hackathon prototype means
   anyone on the network can poke at it.

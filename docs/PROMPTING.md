@@ -20,15 +20,15 @@ to argue with.
 
 These are the sentences that change the shape of the output:
 
-- **Separate I/O from logic.** "Request handling and rendering go in `main.py`;
-  all decisions go in `logic.py` as pure functions that take values and return
-  values — no Flask imports, no file or network access inside it."
+- **Separate I/O from logic.** "Request handling and rendering stay at the
+  edges; all decisions go in pure functions that take values and return
+  values — no framework imports, no file or network access inside them."
 - **Test first.** "Write the failing test for this acceptance criterion before
   implementing it."
 - **One criterion at a time.** "Implement only AC-02. Do not build ahead of the
   spec."
-- **Pin dependencies.** "Add any new package to requirements.txt with an exact
-  version."
+- **Pin dependencies.** "Add any new package to the project's dependency
+  manifest with an exact version."
 - **No secrets.** "Read config from environment variables; never hardcode keys."
 - **Tell me what you could not verify.** Keeps the agent honest about which
   parts actually ran.
@@ -37,9 +37,9 @@ These are the sentences that change the shape of the output:
 
 Put hardware/environment in your first message:
 
-> Python 3.12 in a venv, Linux laptop. Flask + pytest already installed.
-> Prefer the standard library where reasonable. Pin dependency versions and
-> tell me if a package needs a specific Python version.
+> Python 3.12 in a venv, Linux laptop. The web framework and test runner are
+> already installed. Prefer the standard library where reasonable. Pin
+> dependency versions and tell me if a package needs a specific runtime.
 
 That prevents the two most common hackathon failures: a package with no wheel
 for your interpreter, and a surprise multi-gigabyte download.
@@ -57,8 +57,9 @@ the symptom plainly. It also gives you a regression test to keep.
 
 ## Ask for tests you can run without the app running
 
-> Write tests that use Flask's test_client and feed values directly into
-> logic.py, so the suite runs in CI and on the demo machine without a browser.
+> Write tests that use the framework's test client and feed values directly
+> into the pure logic functions, so the suite runs without a browser or a
+> live server.
 
 This is what makes "at least two automated tests pass" a non-event instead of a
 panic.

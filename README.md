@@ -1,12 +1,13 @@
 # Mini Hackathon Starter Pack
 
 Everything a team needs to go from zero to submitted: planning templates,
-agent conventions, a runnable app skeleton, and a test suite that already
-passes. Fork it (or copy it) and start at [`PURPOSE.md`](PURPOSE.md).
+agent conventions, a guided-builder skill, and workflow docs. Fork it (or copy
+it), pick your stack, and start at [`PURPOSE.md`](PURPOSE.md).
 
 > **Teams:** this README is the *pack guide*. Before you submit, replace it
-> with your project's README using [`templates/PROJECT-README.md`](templates/PROJECT-README.md)
-> — judges read the root `README.md` as your project documentation.
+> with your project's README using
+> [`templates/PROJECT-README.md`](templates/PROJECT-README.md) — judges read the
+> root `README.md` as your project documentation.
 
 ## What's inside
 
@@ -16,14 +17,11 @@ passes. Fork it (or copy it) and start at [`PURPOSE.md`](PURPOSE.md).
 | [`SPEC.md`](SPEC.md) | **Deliverable.** 3–5 testable acceptance criteria (Given/When/Then) + out-of-scope. |
 | [`SUBMISSION-CHECKLIST.md`](SUBMISSION-CHECKLIST.md) | Everything required before the deadline. |
 | [`templates/PROJECT-README.md`](templates/PROJECT-README.md) | Project README template — copy over `README.md` at submission. |
-| [`app/`](app/) | Starter Flask app: `main.py` (I/O) + `logic.py` (pure, testable). Replace with your app. |
-| [`tests/`](tests/) | pytest suite proving the skeleton works — extend it per acceptance criterion. |
-| [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) | Conventions for whatever AI agent your team uses. |
-| [`.kiro/`](.kiro/) | Kiro context: steering files auto-loaded + `hackathon-builder` skill. Works with `kiro-cli` from the repo root. |
+| [`AGENTS.md`](AGENTS.md) | Canonical conventions for whatever AI agent your team uses. |
+| [`.agents/skills/`](.agents/skills/) | `hackathon-builder` skill — agent-agnostic canonical location. |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | The six hackathon stages in detail. |
 | [`docs/PROMPTING.md`](docs/PROMPTING.md) | How to prompt your agent so it builds what you specified. |
 | [`docs/PRESENTATION.md`](docs/PRESENTATION.md) | The 5-slide pitch plan and demo tips. |
-| [`check_setup.py`](check_setup.py) | Verifies Python, deps, port — run before you start. |
 
 ## Prerequisites
 
@@ -31,20 +29,18 @@ passes. Fork it (or copy it) and start at [`PURPOSE.md`](PURPOSE.md).
 |---|---|
 | **GitHub Account** | Required for your team's project repository. |
 | **Git** | Version control and collaboration. |
-| **Python 3.10+** | With `venv` support. |
-| **AI Coding Agent** | Kiro, Claude, Codex, Cursor, Copilot, or similar — see [`.kiro/`](.kiro/) if you use Kiro. |
+| **A runtime** | Whatever your stack needs (Python, Node, etc.). |
+| **AI Coding Agent** | Kiro, Claude, Codex, Cursor, Copilot, Devin, or similar — all read `AGENTS.md`. |
 | **Device** | A laptop capable of running your dev tools during the hackathon. |
 
 ## Quickstart
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python check_setup.py              # expect all ✓
-python -m pytest                   # starter tests pass
-python -m app.main                 # starter app → http://127.0.0.1:5000
-```
+1. Fork or copy this repo, then fill in `PURPOSE.md` and `SPEC.md`.
+2. Tell your agent: *"Read AGENTS.md and PURPOSE.md/SPEC.md, then propose an
+   implementation plan mapped to the acceptance criteria."*
+3. Build one criterion at a time — failing test first, commit per criterion.
+   If your agent supports skills, invoke `hackathon-builder` to run this loop
+   for you.
 
 ## The workflow in one breath
 
@@ -55,8 +51,8 @@ criterion at a time with tests, then pitch in five slides. Details:
 
 ## Ground rules that keep you out of trouble
 
-- **At least two automated tests must pass** — the skeleton already gives you
-  eight; map every acceptance criterion to a test in `SPEC.md`.
+- **At least two automated tests must pass** — map every acceptance criterion
+  to a test in `SPEC.md`.
 - **No secrets in the repo.** `.env`, keys, and tokens are git-ignored — keep
   them that way.
 - **Disclose AI usage** in the project README before submitting.
